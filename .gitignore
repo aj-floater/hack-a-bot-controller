@@ -1,0 +1,18 @@
+# KiCad local/user files
+*.kicad_prl
+
+# KiCad lock files
+*.lck
+~*.lck
+
+# KiCad cache and backups
+fp-info-cache
+*-backups/
+
+# Generated reports
+*.rpt
+
+# OS/editor noise
+.DS_Store
+Thumbs.db
+*~

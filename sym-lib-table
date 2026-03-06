@@ -1,0 +1,6 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "DM-OLED096-636")(type "KiCad")(uri "${KIPRJMOD}/Libraries/Symbols/DM-OLED096-636.kicad_sym")(options "")(descr ""))
+  (lib (name "COM-09032")(type "KiCad")(uri "${KIPRJMOD}/Libraries/Symbols/COM-09032.kicad_sym")(options "")(descr ""))
+  (lib (name "100SP1T1B1M1QEH")(type "KiCad")(uri "${KIPRJMOD}/Libraries/Symbols/100SP1T1B1M1QEH.kicad_sym")(options "")(descr ""))
+)
