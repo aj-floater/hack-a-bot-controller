@@ -7,7 +7,7 @@
 	(title_block
 		(title "Handheld Raspberry Pi Pico wireless controller")
 		(date "2026-02-24")
-		(rev "1")
+		(rev "2")
 		(company "Hackathon Management - RoboSoc")
 		(comment 1 "Created for Hack-A-Bot 2026")
 		(comment 2 "Designed by Archie James")
@@ -3685,6 +3685,16 @@
 		)
 		(uuid "45691dc7-4ee4-4e2d-8490-8c1ea5e945cc")
 	)
+	(text "FIRMWARE GUIDANCE\n"
+		(exclude_from_sim no)
+		(at 105.41 20.828 0)
+		(effects
+			(font
+				(size 2.54 2.54)
+			)
+		)
+		(uuid "5469b2a0-8ec5-42ea-9a8b-971669fcbfbc")
+	)
 	(text "INDICATOR LED's"
 		(exclude_from_sim no)
 		(at 34.798 21.59 0)
@@ -3735,7 +3745,7 @@
 		)
 		(uuid "dc57a8dd-d034-44ad-9436-ccc56197f652")
 	)
-	(text_box "Firmware / bring-up guidance (MicroPython + VS Code):\n\n1. VS Code setup:\n	- Install the official Raspberry Pi Pico VS Code extension (good for Pico projects; it also supports creating MicroPython projects).\n	- For MicroPython workflow in VS Code, use MicroPico (Pico-W-Go) for REPL/file transfer/run-on-board.\n\n2. Flash MicroPython firmware to the Pico, then create/init a MicroPico project in VS Code and verify with an LED blink test.\n\n3. OLED bring-up:\n	- Power OLED from Pico 3V3/GND.\n	- Use I2C scan to confirm address (commonly 0x3C).\n	- Use MicroPython `ssd1306` driver (SSD1315 modules usually work with SSD1306-compatible drivers).\n\n4. Joystick bring-up:\n	- Read axes on GP26/GP27/GP28 using `machine.ADC(...).read_u16()`.\n	- Add center calibration and deadzone in software for stable neutral position.\n\n5. nRF24L01+ bring-up:\n	- Use SPI wiring and test scripts (`nrf24l01.py` / `nrf24l01test.py`) from `micropython-lib`.\n	- Added 100nF + 10uF capacitors in parallel at the nRF module power pins (close to module).\n\n6. Battery monitoring:\n	- Pico board exposes VSYS internally to ADC3 as VSYS/3, so battery/system voltage can be monitored in software.\n	- Compute approximately: `VSYS = (adc_read_u16 * 3.3 / 65535) * 3`.\n	- Note: if USB is connected, VSYS may reflect USB-derived system voltage instead of battery-only voltage.\n"
+	(text_box "\n\n\nVS Code setup:\n- Install the official Raspberry Pi Pico VS Code extension (good for Pico projects; it also supports creating MicroPython projects).\n- For MicroPython workflow in VS Code, use MicroPico (Pico-W-Go) for REPL/file transfer/run-on-board.\n\nFlash MicroPython firmware to the Pico, then create/init a MicroPico project in VS Code and verify with an LED blink test.\n\nOLED setup:\n- Power OLED from Pico 3V3/GND.\n- Use I2C scan to confirm address (commonly 0x3C).\n- Use MicroPython `ssd1306` driver (SSD1315 modules usually work with SSD1306-compatible drivers).\n\nJoystick setup:\n- Read axes on GP26/GP27/GP28 using `machine.ADC(...).read_u16()`.\n- Add center calibration and deadzone in software for stable neutral position.\n\nnRF24L01+ setup:\n- Use SPI wiring and test scripts (`nrf24l01.py` / `nrf24l01test.py`) from `micropython-lib`.\n- Added 100nF + 10uF capacitors in parallel at the nRF module power pins (close to module).\n\nBattery monitoring:\n- Pico board exposes VSYS internally to ADC3 as VSYS/3, so battery/system voltage can be monitored in software.\n- Compute approximately: `VSYS = (adc_read_u16 * 3.3 / 65535) * 3`.\n- Note: if USB is connected, VSYS may reflect USB-derived system voltage instead of battery-only voltage.\n"
 		(exclude_from_sim no)
 		(at 85.09 17.78 0)
 		(size 80.01 76.2)
@@ -4961,7 +4971,7 @@
 		)
 		(uuid "39770222-12e4-4c04-b03b-58ae571c852b")
 	)
-	(label "SW_BOT"
+	(label "SW1"
 		(at 273.05 43.18 180)
 		(effects
 			(font
@@ -5011,7 +5021,7 @@
 		)
 		(uuid "50727ceb-a856-4a3f-ba6f-83b780aa7b5b")
 	)
-	(label "SW_BOT"
+	(label "SW1"
 		(at 95.25 157.48 0)
 		(effects
 			(font
@@ -5061,7 +5071,7 @@
 		)
 		(uuid "9e1532bc-2688-4e55-b8b3-a1a66b7c6a53")
 	)
-	(label "NRF_MISO"
+	(label "NRF_MOSI"
 		(at 22.86 134.62 0)
 		(effects
 			(font
@@ -5071,7 +5081,7 @@
 		)
 		(uuid "a0ac8e22-476c-411b-8961-4cf47ed0b717")
 	)
-	(label "SW_TOP"
+	(label "SW2"
 		(at 95.25 154.94 0)
 		(effects
 			(font
@@ -5101,7 +5111,7 @@
 		)
 		(uuid "b886a4f5-959a-4596-b6d7-077f493e0588")
 	)
-	(label "SW_TOP"
+	(label "SW2"
 		(at 273.05 54.61 180)
 		(effects
 			(font
@@ -5277,7 +5287,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_THT:CP_Radial_D4.0mm_P2.00mm"
+		(property "Footprint" "Capacitor_THT:CP_Radial_D5.0mm_P2.50mm"
 			(at 72.0852 144.78 0)
 			(effects
 				(font
@@ -5347,7 +5357,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_THT:CP_Radial_D4.0mm_P2.00mm"
+		(property "Footprint" "Capacitor_THT:CP_Radial_D5.0mm_P2.50mm"
 			(at 59.3852 144.78 0)
 			(effects
 				(font
@@ -5415,7 +5425,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Connector_Molex:Molex_KK-254_AE-6410-02A_1x02_P2.54mm_Vertical"
+		(property "Footprint" "Connector_Wire:SolderWire-0.1sqmm_1x02_P3.6mm_D0.4mm_OD1mm_Relief"
 			(at 242.824 82.55 90)
 			(effects
 				(font
@@ -5949,6 +5959,73 @@
 		)
 	)
 	(symbol
+		(lib_id "power:GND")
+		(at 29.21 82.55 270)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "3c82c6d9-3811-4efa-b6be-f6285cf43846")
+		(property "Reference" "#PWR018"
+			(at 22.86 82.55 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 25.4 82.5499 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" ""
+			(at 29.21 82.55 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 29.21 82.55 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 29.21 82.55 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "8f2308a3-72a3-4315-b290-b513961e10d3")
+		)
+		(instances
+			(project "hack-a-bot-controller"
+				(path "/fd9214a1-f36c-401c-b6e8-37a894adbac5"
+					(reference "#PWR018")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "power:+3V3")
 		(at 182.88 111.76 90)
 		(unit 1)
@@ -6008,73 +6085,6 @@
 			(project ""
 				(path "/fd9214a1-f36c-401c-b6e8-37a894adbac5"
 					(reference "#PWR05")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:+3V3")
-		(at 29.21 82.55 90)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "46d04040-6051-4e69-b50e-d612eacaec11")
-		(property "Reference" "#PWR018"
-			(at 33.02 82.55 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Value" "+3V3"
-			(at 25.4 82.5499 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" ""
-			(at 29.21 82.55 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 29.21 82.55 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"+3V3\""
-			(at 29.21 82.55 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "ee83b58d-f768-4558-8b83-92893bd49590")
-		)
-		(instances
-			(project ""
-				(path "/fd9214a1-f36c-401c-b6e8-37a894adbac5"
-					(reference "#PWR018")
 					(unit 1)
 				)
 			)
@@ -6833,7 +6843,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Footprints:XDCR_COM-09032"
+		(property "Footprint" "Footprints:XDCR_COM-09032_1"
 			(at 199.39 121.92 0)
 			(effects
 				(font
@@ -7369,7 +7379,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_THT:R_Axial_DIN0204_L3.6mm_D1.6mm_P5.08mm_Horizontal"
+		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal"
 			(at 23.622 48.26 90)
 			(effects
 				(font
@@ -7637,7 +7647,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "LED_THT:LED_D3.0mm"
+		(property "Footprint" "LED_THT:LED_D5.0mm"
 			(at 25.4 38.1 0)
 			(effects
 				(font
@@ -7716,7 +7726,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "LED_THT:LED_D3.0mm"
+		(property "Footprint" "LED_THT:LED_D5.0mm"
 			(at 36.83 38.1 0)
 			(effects
 				(font
@@ -7768,73 +7778,6 @@
 		)
 	)
 	(symbol
-		(lib_id "power:GND")
-		(at 29.21 95.25 270)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "98dba2e2-1aee-4d68-9cf2-5c58494d7e91")
-		(property "Reference" "#PWR017"
-			(at 22.86 95.25 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Value" "GND"
-			(at 25.4 95.2499 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Footprint" ""
-			(at 29.21 95.25 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 29.21 95.25 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 29.21 95.25 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "cfbcda14-2384-4d53-9f7e-7add1fdbd94a")
-		)
-		(instances
-			(project ""
-				(path "/fd9214a1-f36c-401c-b6e8-37a894adbac5"
-					(reference "#PWR017")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "COM-09032:COM-09032")
 		(at 251.46 123.19 0)
 		(unit 1)
@@ -7862,7 +7805,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Footprints:XDCR_COM-09032"
+		(property "Footprint" "Footprints:XDCR_COM-09032_1"
 			(at 251.46 123.19 0)
 			(effects
 				(font
@@ -8083,7 +8026,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_THT:R_Axial_DIN0204_L3.6mm_D1.6mm_P5.08mm_Horizontal"
+		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal"
 			(at 35.052 48.26 90)
 			(effects
 				(font
@@ -8187,6 +8130,73 @@
 			(project ""
 				(path "/fd9214a1-f36c-401c-b6e8-37a894adbac5"
 					(reference "#PWR06")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:+3V3")
+		(at 29.21 95.25 90)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "a0cf39a9-1373-409a-877a-0f921e3372c6")
+		(property "Reference" "#PWR017"
+			(at 33.02 95.25 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "+3V3"
+			(at 25.4 95.2499 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 29.21 95.25 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 29.21 95.25 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+3V3\""
+			(at 29.21 95.25 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "ce0c4bf8-0016-4ef9-bbe5-c743846e0776")
+		)
+		(instances
+			(project "hack-a-bot-controller"
+				(path "/fd9214a1-f36c-401c-b6e8-37a894adbac5"
+					(reference "#PWR017")
 					(unit 1)
 				)
 			)
@@ -8835,7 +8845,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_THT:R_Axial_DIN0204_L3.6mm_D1.6mm_P5.08mm_Horizontal"
+		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal"
 			(at 46.482 48.26 90)
 			(effects
 				(font
@@ -9102,7 +9112,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "LED_THT:LED_D3.0mm"
+		(property "Footprint" "LED_THT:LED_D5.0mm"
 			(at 48.26 38.1 0)
 			(effects
 				(font
